@@ -1,0 +1,77 @@
+.bd-course-curriculum-content {
+    transition: all 0.3s ease;
+    padding: 12px 15px;
+    border-left: 3px solid transparent;
+    color: #6B6B6B;
+}
+
+.bd-course-curriculum-content:hover {
+    background-color: rgba(7, 161, 105, 0.05);
+    color: #2D2D2D;
+}
+
+.bd-course-curriculum-content.active {
+    background-color: rgba(7, 161, 105, 0.08);
+    border-left: 3px solid #07A169;
+    color: #07A169;
+    font-weight: 500;
+}
+
+.bd-course-curriculum-content.active .icon {
+    color: #07A169;
+}
+
+.bd-course-curriculum-content.completed {
+    background-color: rgba(0, 128, 0, 0.1);
+}
+
+.bd-course-curriculum-content.locked {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.video-js {
+    width: 100%;
+    max-width: 1919px;
+    height: 1079px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bd-lesson-video-wrap img {
+    width: 1919px;
+    height: 1079px;
+    object-fit: cover;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(7, 161, 105, 0.08);
+    color: #07A169;
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(7, 161, 105, 0.25);
+    border-color: #07A169;
+}
+
+.bd-course-curriculum-meta .duration {
+    color: #6B6B6B;
+    font-size: 14px;
+    padding: 2px 8px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+}
+
+.bd-course-curriculum-meta .status i {
+    font-size: 16px;
+    color: #07A169;
+}
+
+.bd-course-curriculum-meta .status i.fa-lock {
+    color: #dc3545;
+}
+
+.vjs-menu-button {
+    display: block !important;
+}

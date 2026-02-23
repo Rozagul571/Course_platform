@@ -1,0 +1,260 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oxirgi Qadam Qoldi!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1312099983796514');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+                   src="https://www.facebook.com/tr?id=1312099983796514&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <style>
+        :root {
+            --background-light: #f5f5f5; /* Light beige/off-white */
+            --text-dark: #333333;
+            --button-bg: #4a4a4a; /* Dark gray for button */
+            --button-hover-bg: #333333;
+            --button-text: #ffffff;
+            --card-bg: #ffffff;
+            --card-border: #e0e0e0;
+            --accent-gold: #D4AF37; /* From previous styles, for consistency if needed */
+        }
+
+        body {
+            background-color: var(--background-light);
+            font-family: 'Arial', sans-serif; /* Using Arial as a common sans-serif */
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container-custom {
+            max-width: 450px; /* Adjusted for mobile-first screenshot */
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 900; /* Extra bold */
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .description-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .arrow-down {
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            animation: bounce 1.5s infinite;
+        }
+
+        .subscribe-button {
+            background-color: var(--button-bg);
+            color: var(--button-text);
+            border: none;
+            border-radius: 50px;
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            font-weight: 900; /* Extra bold */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: inline-block; /* To allow padding and margin */
+            text-decoration: none; /* For anchor tag */
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .subscribe-button:hover {
+            background-color: var(--button-hover-bg);
+            transform: translateY(-3px);
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-card .icon-wrapper {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-card .icon-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .info-card .text-content {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .person-image {
+            width: 100%;
+            max-width: 300px; /* Adjust as needed */
+            height: auto;
+            border-radius: 10px; /* Slight rounding for the image */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 768px) {
+            .container-custom {
+                max-width: 900px; /* Wider for desktop */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 50px;
+            }
+
+            .left-content {
+                flex: 1;
+                text-align: center;
+            }
+
+            .right-image {
+                flex: 0 0 auto; /* Don't grow or shrink */
+                text-align: center;
+            }
+
+            .main-title {
+                font-size: 3rem;
+            }
+
+            .description-text {
+                font-size: 1.2rem;
+            }
+
+            .subscribe-button {
+                font-size: 1.7rem;
+                padding: 20px 50px;
+            }
+
+            .person-image {
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .description-text {
+                font-size: 1rem;
+            }
+
+            .subscribe-button {
+                font-size: 1.3rem;
+                padding: 15px 30px;
+            }
+
+            .info-card {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .info-card .text-content {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container-custom">
+    <div class="left-content">
+        <h1 class="main-title">OXIRGI QADAM QOLDI!</h1>
+        <p class="description-text">Jonli efirda qatnashish va sovg'alarni olish uchun telegram kanalga obuna
+            bo'ling</p>
+
+        <div class="arrow-down">
+            &darr;
+        </div>
+
+        <a href="https://t.me/+IjE74bFqcO8zYzEy" class="subscribe-button">OBUNA BO'LISH</a>
+
+        <div class="info-card">
+            <div class="icon-wrapper">
+                <img src="https://abrorahmedov.uz/images/gift.webp?height=40&width=40" alt="Gift box icon"/>
+            </div>
+            <div class="text-content">
+                Katta sarmoyasiz onlineda qanday savdo qilish mumkinligi haqida ma'lumot
+            </div>
+        </div>
+    </div>
+
+    <div class="right-image">
+        <img src="{% static 'images/img.png' %}" alt="Person" class="person-image"/>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

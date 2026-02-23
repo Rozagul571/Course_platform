@@ -1,0 +1,1171 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Biznes mentor</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'images/logo/favicon.svg' %}">
+    <!-- CSS here -->
+    <link rel="stylesheet" href="{% static 'css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/swiper.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/fontawesome-pro.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/nouislider.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/spacing.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+
+<body>
+
+<!-- preloader start -->
+<div id="loading">
+    <div id="loading-center">
+        <div id="loading-center-absolute">
+            <div class="bd-preloader-content">
+                <div class="bd-preloader-logo">
+                    <div class="bd-preloader-circle">
+                        <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle stroke="#F5F5F5" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                            </circle>
+                            <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                            </circle>
+                        </svg>
+                    </div>
+                    <img src="{% static 'images/logo/preloader-icon.png' %}" alt="">
+                </div>
+                <p class="bd-preloader-subtitle">Yuklanmoqda...</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- preloader end -->
+
+<!-- Header area start -->
+<header>
+    <div class="bd-header-transparent-two">
+        <div class="bd-header-top style-three">
+            <div class="bd-header-top-left">
+                <ul>
+                    <li><a href="tel:+8884467880"><span><i class="fa-solid fa-phone-volume"></i></span>(888)
+                        446-7880</a></li>
+                    <li><a href="mailto:example@istudy.com"><span><i
+                            class="fa-sharp fa-light fa-envelope"></i></span>example@istudy.com</a></li>
+                </ul>
+            </div>
+            <div class="bd-header-top-right text-md-end">
+                <a href="#"><span><i class="fa-sharp fa-regular fa-location-dot"></i></span>Brooklyn, NY 12207, New York</a>
+            </div>
+        </div>
+        <div class="bd-header-area header-style-one" id="header-sticky">
+            <div class="bd-header-inner">
+                <div class="bd-header-menu">
+                    <nav class="main-menu bd-mobile-menu-active d-none d-xl-block">
+                        <ul class="d-flex align-items-center">
+                            <li class="has-mega-menu">
+                                <a href="{% url 'home' %}">Bosh sahifa</a>
+                            </li>
+                            <li class="menu-item-has-children">
+                                <a href="javascript:void(0)">Kurslar</a>
+                            </li>
+
+                            <li class="menu-item-has-children">
+                                <a href="javascript:void(0)">Biz haqimizda</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="bd-header-right">
+                    <div class="bd-header-sign-btn">
+                        {% if user.is_authenticated %}
+                            <a class="bd-btn btn-outline-primary h-40px" href="{% url 'logout' %}">Chiqish</a>
+                        {% else %}
+                            <a class="bd-btn btn-outline-primary h-40px" href="{% url 'login' %}">Kirish</a>
+
+                            <a class="bd-btn btn-outline-border-primary h-40px" href="{% url 'signup' %}">Ro'yxatdan o'tish</a>
+                        {% endif %}
+
+                    </div>
+                    <div class="bd-header-hamburger">
+                        <div class="sidebar-toggle">
+                            <a class="bar-icon" href="javascript:void(0)">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Header area end -->
+
+<!-- Offcanvas area start -->
+<div class="fix">
+    <div class="bd-offcanvas-area">
+        <div class="bd-offcanvas-wrapper">
+            <div class="bd-offcanvas-content">
+                <div class="bd-offcanvas-top d-flex justify-content-between align-items-center mb-30">
+                    <div class="bd-offcanvas-logo">
+                        <a href="{% url 'home' %}">
+                            <img src="{% static 'images/logo/logo.svg' %}" alt="logo not found">
+                        </a>
+                    </div>
+                    <div class="bd-offcanvas-close">
+                        <button class="bd-offcanvas-close-icon animation--flip">
+                                <span class="bd-offcanvas-m-lines">
+                                <span class="bd-offcanvas-m-line line--1"></span><span
+                                        class="bd-offcanvas-m-line line--2"></span><span
+                                        class="bd-offcanvas-m-line line--3"></span>
+                                </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bd-offcanvas-search mb-30">
+                    <form action="#">
+                        <input type="text" name="bd-offcanvasSearch" placeholder="Search here">
+                        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
+                </div>
+                <div class="bd-mobile-menu-smaller">
+                    <div class="bd-offcanvas-menu mb-30">
+                        <nav></nav>
+                    </div>
+                </div>
+                <div class="bd-offcanvas-about d-none d-lg-block mb-30">
+                    <h4 class="bd-offcanvas-title-meta">Biznesmentor.uz haqida</h4>
+                    <p>O'quvchilar va o'qituvchilarni keng qamrovli platforma bilan mustahkamlash
+                        an'anaviy va zamonaviy ta'lim. Biznesmentor.uz ta'limda mukammallikni ilhomlantiradi va o'sishni
+                        rag'batlantiradi
+                        yorqin kelajak.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="bd-offcanvas-overlay"></div>
+<div class="bd-offcanvas-overlay-white"></div>
+<!-- Offcanvas area start -->
+
+<!-- Body main wrapper start -->
+<main class="main-area">
+
+    <!-- banner area start -->
+    <section class="bd-banner-area bd-banner-one p-relative fix image-bg"
+             data-background="{% static 'images/bg/home-one-bg.webp' %}">
+        <div class="container">
+            <div class="bd-banner-shape">
+                <div class="shape-1">
+                    <img src="{% static 'images/banner/banner-1/shape-1.webp' %}" alt="shape">
+                </div>
+                <div class="shape-2">
+                    <img src="{% static 'images/banner/banner-1/shape-2.webp' %}" alt="shape">
+                </div>
+                <div class="shape-3">
+                    <img src="{% static 'images/banner/banner-1/shape-3.webp' %}" alt="shape">
+                </div>
+                <div class="shape-4">
+                    <img src="{% static 'images/banner/banner-1/shape-4.webp' %}" alt="shape">
+                </div>
+                <div class="shape-5">
+                    <img src="{% static 'images/banner/banner-1/shape-5.webp' %}" alt="shape">
+                </div>
+            </div>
+            <div class="bd-banner-one-row-wrap">
+                <div class="row gy-30 align-items-center justify-content-end">
+                    <div class="col-xxl-5 col-xl-6 col-lg-12">
+                        <span class="bd-banner-subtitle">biznesmentor.uz ga xush kelibsiz</span>
+                        <h1 class="bd-banner-title small mb-20">Dunyoda mavjud <span
+                                class="bd-title-underline text-secondary">
+                           2700+
+                           <svg width="138" height="8" viewBox="0 0 138 8" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                              <path d="M1 7C28.2975 2.83975 94.8839 -1.83253 137 3.15976" stroke="#FFAF00"
+                                    stroke-width="2"/>
+                           </svg>
+                        </span> onlayn kurslarni kashf eting
+                        </h1>
+                        <p class="bd-banner-description">Ular o‘z vazifasini bajarmaganlar tomonidan sodir etilgan
+                            huquqbuzarliklar uchun javobgar emaslar, agar bu holat ularning loqaydligi (beparvoligi)
+                            sababli yuzaga kelmagan bo‘lsa.
+                        </p>
+                        <div class="bd-banner-btn d-flex-items flex-wrap gap-30">
+                            <a class="bd-btn btn-outline-border-primary" href="courses.html">Kursni tanlash</a>
+                            <a class="bd-video-btn secondary popup-video"
+                               href="https://www.youtube.com/watch?v=HKk4oLIzhhM">
+                                <span class="icon"><i class="fa-solid fa-play"></i></span>
+                                Videoni ko'rish
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-xxl-7 col-xl-6 col-lg-12">
+                        <div class="bd-banner-thumb-wrapper position-relative">
+                            <div class="bd-banner-thumb">
+                                <img src="{% static 'images/banner/banner-1/banner-img-1.webp' %}" alt="image">
+                            </div>
+                            <div class="bd-banner-tag-wrapper">
+                                <div class="bd-banner-tag-one">
+                                    <div class="shape"><img src="{% static 'images/shape/dot-shape.webp' %}"
+                                                            alt="shape"></div>
+                                    <div class="inner">
+                                        <div class="icon">
+                                            <img src="{% static 'images/shape/badge.webp' %}" alt="shape">
+                                        </div>
+                                        <div class="content">
+                                            <div class="title">100%</div>
+                                            <div class="subtitle">
+                                                Qoniqqan o'quvchi
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bd-banner-tag-two">
+                                    <div class="inner">
+                                        <div class="icon">
+                                            <img src="{% static 'images/shape/badge-img.webp' %}" alt="shape">
+                                            <img src="{% static 'images/shape/star-group.webp' %}" alt="shape">
+                                        </div>
+                                        <div class="content">
+                                            <div class="title">30K+</div>
+                                            <div class="subtitle">
+                                                Mamnun talabalar <br> Dunyo bo'ylab
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- banner area end -->
+
+    <!-- feature area start -->
+    <div class="bd-feature-area theme-bg pt-40 pb-40 bd-noise-bg">
+        <div class="container">
+            <div class="row gy-30 justify-content-between align-items-center">
+                <div class="col-xl-4 col-lg-4 col-md-6">
+                    <div class="bd-feature-wrapper style-one wow bdFadeInUp">
+                        <div class="bd-feature-item">
+                                <span class="icon"><svg width="49" height="49" viewBox="0 0 49 49" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                              <path d="M22.5 30.5H26.5" stroke="#07A169" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+                              <path d="M24.5 36.5V44.5" stroke="#07A169" stroke-width="3"/>
+                              <path d="M16.5 44.5H32.5" stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                              <path
+                                      d="M18.5 4.5C13.2491 4.5167 10.413 4.67256 8.33782 6.12562C7.47782 6.7278 6.7298 7.4758 6.12764 8.3358C4.5 10.6604 4.5 13.9396 4.5 20.498C4.5 27.0565 4.5 30.3357 6.12764 32.6603C6.7298 33.5203 7.47782 34.2682 8.33782 34.8704C10.6623 36.498 13.9415 36.4981 20.5 36.4981H28.5C35.0584 36.4981 38.3376 36.498 40.6622 34.8704C41.5222 34.2682 42.2702 33.5203 42.8724 32.6603C44.3254 30.5851 44.4812 27.7489 44.498 22.4981"
+                                      stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                              <path
+                                      d="M39.5 8.79262L39.626 8.70172C41.7416 7.1742 42.7996 6.41044 43.6498 6.77922C44.5 7.148 44.5 8.3706 44.5 10.8158V12.1842C44.5 14.6294 44.5 15.852 43.6498 16.2208C42.7996 16.5896 41.7416 15.8258 39.626 14.2983L39.5 14.2074M31.5 18.5H32.5C35.7998 18.5 37.4498 18.5 38.4748 17.603C39.5 16.706 39.5 15.2624 39.5 12.375V10.625C39.5 7.73764 39.5 6.29398 38.4748 5.39698C37.4498 4.5 35.7998 4.5 32.5 4.5H31.5C28.2002 4.5 26.5502 4.5 25.5252 5.39698C24.5 6.29398 24.5 7.73764 24.5 10.625V12.375C24.5 15.2624 24.5 16.706 25.5252 17.603C26.5502 18.5 28.2002 18.5 31.5 18.5Z"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
+                           </svg>
+                        </span>
+                            <p class="description">24 000 dan ortiq video darslarga ega bo‘lib, o‘z sohangizda
+                                mutaxassisga aylaning.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6">
+                    <div class="bd-feature-wrapper style-one wow bdFadeInUp">
+                        <div class="bd-feature-item">
+                                <span class="icon"><svg width="49" height="49" viewBox="0 0 49 49" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                              <path d="M24.5 44.5L20.5 32.5H4.5L8.5 44.5H24.5ZM24.5 44.5H32.5" stroke="#07A169"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M24.5 26.5V25.5C24.5 21.7288 24.5 19.8431 23.3284 18.6716C22.1568 17.5 20.2712 17.5 16.5 17.5C12.7288 17.5 10.8431 17.5 9.67158 18.6716C8.5 19.8431 8.5 21.7288 8.5 25.5V26.5"
+                                      stroke="#07A169" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M38.5 26.5C38.5 28.7092 36.7092 30.5 34.5 30.5C32.2908 30.5 30.5 28.7092 30.5 26.5C30.5 24.2908 32.2908 22.5 34.5 22.5C36.7092 22.5 38.5 24.2908 38.5 26.5Z"
+                                      stroke="#FFB800" stroke-width="3"/>
+                              <path
+                                      d="M20.5 8.5C20.5 10.7091 18.7091 12.5 16.5 12.5C14.2909 12.5 12.5 10.7091 12.5 8.5C12.5 6.29086 14.2909 4.5 16.5 4.5C18.7091 4.5 20.5 6.29086 20.5 8.5Z"
+                                      stroke="#07A169" stroke-width="3"/>
+                              <path
+                                      d="M28.5 35.5H40.5C42.7092 35.5 44.5 37.2908 44.5 39.5V40.5C44.5 42.7092 42.7092 44.5 40.5 44.5H38.5"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
+                           </svg>
+                        </span>
+                            <p class="description">Soha mutaxassislari tomonidan o‘qitiladigan kurslar orqali bilim
+                                oling.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6">
+                    <div class="bd-feature-wrapper style-one wow bdFadeInUp">
+                        <div class="bd-feature-item">
+                                <span class="icon"><svg width="49" height="49" viewBox="0 0 49 49" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                      d="M34 31.5V28C34 26.067 35.567 24.5 37.5 24.5C38.6562 24.5 39.6814 25.0606 40.3188 25.9248M44.5 37C44.5 34.6544 44.5 33.4816 43.88 32.6738C43.7204 32.4658 43.5342 32.2796 43.3262 32.12C42.5184 31.5 41.3456 31.5 39 31.5H36C33.6544 31.5 32.4816 31.5 31.6738 32.12C31.4658 32.2796 31.2796 32.4658 31.12 32.6738C30.5 33.4816 30.5 34.6544 30.5 37C30.5 39.3456 30.5 40.5184 31.12 41.3262C31.2796 41.5342 31.4658 41.7204 31.6738 41.88C32.4816 42.5 33.6544 42.5 36 42.5H39C41.3456 42.5 42.5184 42.5 43.3262 41.88C43.5342 41.7204 43.7204 41.5342 43.88 41.3262C44.5 40.5184 44.5 39.3456 44.5 37Z"
+                                      stroke="#07A169" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M24.5054 42.5C15.0748 42.5 10.3595 42.5 7.42974 39.571C4.5 36.6422 4.5 31.928 4.5 22.5V16.3885C4.5 12.7556 4.5 10.9391 5.26084 9.57612C5.8032 8.60454 6.6051 7.80284 7.57696 7.26064C8.94034 6.5 10.7573 6.5 14.3912 6.5C16.7194 6.5 17.8834 6.5 18.9024 6.88202C21.229 7.75424 22.1884 9.86716 23.2382 11.9663L24.5054 14.5M16.5033 14.5H34.008C38.2226 14.5 40.3298 14.5 41.8436 15.5112C42.499 15.9489 43.0616 16.5114 43.4994 17.1666C44.2874 18.3456 44.4616 19.8849 44.5 22.5"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
+                           </svg>
+                        </span>
+                            <p class="description">Istalgan vaqtda, istalgan joyda, istalgan qurilmada cheksiz kirish
+                                imkoniyati bilan o‘rganing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- feature area end -->
+
+    <!-- category area start -->
+    <section class="bd-category-area section-space">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-6">
+                    <div class="bd-section-wrapper section-title-space text-center">
+                        <h2 class="bd-section-title"> Ommabop <span class="down-mark-line">Bo'limlar</span></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row gy-30">
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                    <a href="courses.html" class="bd-category-wrapper style-one wow bdFadeInUp" data-wow-delay=".4s">
+                        <div class="bd-category-item">
+                                <span class="bd-category-icon"><svg width="49" height="49" viewBox="0 0 49 49"
+                                                                    fill="none"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                      d="M44.5 24.5C44.5 13.4543 35.5456 4.5 24.5 4.5C13.4543 4.5 4.5 13.4543 4.5 24.5C4.5 35.5456 13.4543 44.5 24.5 44.5C26.1834 44.5 28.5 44.7326 28.5 42.5C28.5 41.282 27.8664 40.3424 27.2372 39.4088C26.3164 38.043 25.4046 36.6906 26.5 34.5C27.8334 31.8334 30.0556 31.8334 33.463 31.8334C35.1668 31.8334 37.1668 31.8334 39.5 31.5C43.702 30.8998 44.5 28.3168 44.5 24.5Z"
+                                      stroke="#07A169" stroke-width="3"/>
+                              <path d="M14.5 30.5048L14.5174 30.5" stroke="#07A169" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M19.5 20.5C21.1569 20.5 22.5 19.1569 22.5 17.5C22.5 15.8431 21.1569 14.5 19.5 14.5C17.8431 14.5 16.5 15.8431 16.5 17.5C16.5 19.1569 17.8431 20.5 19.5 20.5Z"
+                                      stroke="#FFB800" stroke-width="3"/>
+                              <path
+                                      d="M33.5 22.5C35.1569 22.5 36.5 21.1569 36.5 19.5C36.5 17.8431 35.1569 16.5 33.5 16.5C31.8431 16.5 30.5 17.8431 30.5 19.5C30.5 21.1569 31.8431 22.5 33.5 22.5Z"
+                                      stroke="#FFB800" stroke-width="3"/>
+                           </svg>
+                        </span>
+                            <div class="bd-category-content">
+                                <h6 class="bd-category-title">Graphics Design</h6>
+                                <span class="bd-category-total">30 course</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                    <a href="courses.html" class="bd-category-wrapper style-one wow bdFadeInUp" data-wow-delay=".4s">
+                        <div class="bd-category-item">
+                                <span class="bd-category-icon"><svg width="49" height="49" viewBox="0 0 49 49"
+                                                                    fill="none"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                      d="M28.5 4.5H20.5C13.9415 4.5 10.6623 4.5 8.33782 6.12764C7.47782 6.7298 6.7298 7.47782 6.12764 8.33782C4.5 10.6623 4.5 13.9415 4.5 20.5C4.5 27.0584 4.5 30.3376 6.12764 32.6622C6.7298 33.5222 7.47782 34.2702 8.33782 34.8724C10.6623 36.5 13.9415 36.5 20.5 36.5H28.5C35.0584 36.5 38.3376 36.5 40.6622 34.8724C41.5222 34.2702 42.2702 33.5222 42.8724 32.6622C44.5 30.3376 44.5 27.0584 44.5 20.5C44.5 13.9415 44.5 10.6623 42.8724 8.33782C42.2702 7.47782 41.5222 6.7298 40.6622 6.12764C38.3376 4.5 35.0584 4.5 28.5 4.5Z"
+                                      stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                              <path
+                                      d="M32.5 16.5L34.953 18.6144C35.9844 19.5033 36.5 19.9477 36.5 20.5C36.5 21.0522 35.9844 21.4968 34.953 22.3856L32.5 24.5"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M16.5 16.5L14.0469 18.6144C13.0156 19.5033 12.5 19.9477 12.5 20.5C12.5 21.0522 13.0156 21.4968 14.0469 22.3856L16.5 24.5"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M26.5 14.5L22.5 26.5" stroke="#FFB800" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+                              <path d="M29.8115 44.5L28.9739 43.6622C27.0853 41.7738 26.6171 38.8888 27.8115 36.5"
+                                    stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                              <path d="M18.5 44.5L19.3377 43.6622C21.2262 41.7738 21.6944 38.8888 20.5 36.5"
+                                    stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                              <path d="M14.5 44.5H34.5" stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                           </svg>
+                        </span>
+                            <div class="bd-category-content">
+                                <h6 class="bd-category-title">Web Development</h6>
+                                <span class="bd-category-total">20 course</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                    <a href="courses.html" class="bd-category-wrapper style-one wow bdFadeInUp" data-wow-delay=".4s">
+                        <div class="bd-category-item">
+                                <span class="bd-category-icon"><svg width="49" height="49" viewBox="0 0 49 49"
+                                                                    fill="none"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                      d="M34.5 20.9994L34.7518 20.8484C38.9834 18.3091 41.0992 17.0394 42.7996 17.6525C44.5 18.2655 44.5 20.2979 44.5 24.3628V26.6374C44.5 30.7022 44.5 32.7346 42.7996 33.3476C41.0992 33.9606 38.9834 32.691 34.7518 30.1518L34.5 30.0006"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
+                              <path d="M9.5 43.5L17.5 35.5M21.5 35.5L29.5 43.5M19.5 35.5V45.5" stroke="#FFB800"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M4.5 24.25C4.5 20.1252 4.5 18.0628 6.55026 16.7814C8.6005 15.5 11.9003 15.5 18.5 15.5H20.5C27.0996 15.5 30.3994 15.5 32.4498 16.7814C34.5 18.0628 34.5 20.1252 34.5 24.25V26.75C34.5 30.8748 34.5 32.9372 32.4498 34.2186C30.3994 35.5 27.0996 35.5 20.5 35.5H18.5C11.9003 35.5 8.6005 35.5 6.55026 34.2186C4.5 32.9372 4.5 30.8748 4.5 26.75V24.25Z"
+                                      stroke="#07A169" stroke-width="3"/>
+                              <path
+                                      d="M25.5 15.5C28.2614 15.5 30.5 13.2614 30.5 10.5C30.5 7.73858 28.2614 5.5 25.5 5.5C22.7386 5.5 20.5 7.73858 20.5 10.5C20.5 13.2614 22.7386 15.5 25.5 15.5Z"
+                                      stroke="#07A169" stroke-width="3"/>
+                              <path
+                                      d="M14.5 15.5C17.8137 15.5 20.5 12.8137 20.5 9.5C20.5 6.18629 17.8137 3.5 14.5 3.5C11.1863 3.5 8.5 6.18629 8.5 9.5C8.5 12.8137 11.1863 15.5 14.5 15.5Z"
+                                      stroke="#07A169" stroke-width="3"/>
+                           </svg>
+                        </span>
+                            <div class="bd-category-content">
+                                <h6 class="bd-category-title">Photography</h6>
+                                <span class="bd-category-total">25 course</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                    <a href="courses.html" class="bd-category-wrapper style-one wow bdFadeInUp" data-wow-delay=".4s">
+                        <div class="bd-category-item">
+                                <span class="bd-category-icon"><svg width="49" height="49" viewBox="0 0 49 49"
+                                                                    fill="none"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                      d="M42.5 42.5H20.5C13.9003 42.5 10.6005 42.5 8.55026 40.4498C6.5 38.3994 6.5 35.0996 6.5 28.5V6.5"
+                                      stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                              <path d="M14.5 8.5H16.5" stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                              <path d="M14.5 14.5H22.5" stroke="#07A169" stroke-width="3" stroke-linecap="round"/>
+                              <path
+                                      d="M10.5 40.5C12.6419 36.606 15.5456 26.5378 21.1126 26.5378C24.9602 26.5378 25.9566 31.4434 29.7272 31.4434C36.2144 31.4434 35.274 20.5 42.5 20.5"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                           </svg>
+                        </span>
+                            <div class="bd-category-content">
+                                <h6 class="bd-category-title">Business Analysis</h6>
+                                <span class="bd-category-total">35 course</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                    <a href="courses.html" class="bd-category-wrapper style-one wow bdFadeInUp" data-wow-delay=".4s">
+                        <div class="bd-category-item">
+                                <span class="bd-category-icon"><svg width="49" height="49" viewBox="0 0 49 49"
+                                                                    fill="none"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                      d="M23.4162 42.0418L20.4335 44.5C13.7103 39.1678 14.5317 36.625 14.5317 26.5H16.7993C17.7196 32.2218 19.8902 34.932 22.8854 36.894C24.7304 38.1024 25.1108 40.645 23.4162 42.0418Z"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M30.3526 6.32206L17.047 12.709C16.023 13.2006 14.9289 13.3237 13.8135 13.0739C13.0835 12.9103 12.7185 12.8286 12.4246 12.795C8.77486 12.3782 6.5 15.2668 6.5 18.5885V20.4115C6.5 23.7332 8.77486 26.6218 12.4246 26.205C12.7185 26.1714 13.0836 26.0896 13.8135 25.9262C14.9289 25.6762 16.023 25.7994 17.047 26.291L30.3526 32.678C33.4068 34.1442 34.934 34.8772 36.6368 34.3058C38.3394 33.7344 38.9238 32.5082 40.0928 30.056C43.3024 23.3224 43.3024 15.6777 40.0928 8.94392C38.9238 6.49172 38.3394 5.26562 36.6368 4.6942C34.934 4.1228 33.4068 4.85588 30.3526 6.32206Z"
+                                      stroke="#07A169" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M15.5 25.5V13.5" stroke="#07A169" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+                           </svg>
+                        </span>
+                            <div class="bd-category-content">
+                                <h6 class="bd-category-title">Digital Marketing</h6>
+                                <span class="bd-category-total">40 course</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                    <a href="courses.html" class="bd-category-wrapper style-one wow bdFadeInUp" data-wow-delay=".4s">
+                        <div class="bd-category-item">
+                                <span class="bd-category-icon"><svg width="49" height="49" viewBox="0 0 49 49"
+                                                                    fill="none"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                              <path d="M16.5 30.5V34.5" stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
+                              <path d="M16.5 16.5V20.5" stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
+                              <path
+                                      d="M24.5 16.5C33.3366 16.5 40.5 13.8137 40.5 10.5C40.5 7.18629 33.3366 4.5 24.5 4.5C15.6634 4.5 8.5 7.18629 8.5 10.5C8.5 13.8137 15.6634 16.5 24.5 16.5Z"
+                                      stroke="#07A169" stroke-width="3"/>
+                              <path d="M40.5 24.5C40.5 27.8138 33.3366 30.5 24.5 30.5C15.6634 30.5 8.5 27.8138 8.5 24.5"
+                                    stroke="#07A169" stroke-width="3"/>
+                              <path
+                                      d="M40.5 10.5V38.5C40.5 41.8138 33.3366 44.5 24.5 44.5C15.6634 44.5 8.5 41.8138 8.5 38.5V10.5"
+                                      stroke="#07A169" stroke-width="3"/>
+                           </svg>
+                        </span>
+                            <div class="bd-category-content">
+                                <h6 class="bd-category-title">Data Science</h6>
+                                <span class="bd-category-total">15 course</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                    <a href="courses.html" class="bd-category-wrapper style-one wow bdFadeInUp" data-wow-delay=".4s">
+                        <div class="bd-category-item">
+                                <span class="bd-category-icon"><svg width="49" height="49" viewBox="0 0 49 49"
+                                                                    fill="none"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                      d="M32.5 16.5C32.0124 17.9627 31.0092 19.0855 29.5892 19.7151C25.0284 21.737 21.737 25.0284 19.7151 29.5892C19.0855 31.0092 17.9627 32.0124 16.5 32.5"
+                                      stroke="#FFB800" stroke-width="3" stroke-linejoin="round"/>
+                              <path d="M6.9 42.1L4.5 44.5M42.1 6.9L44.5 4.5" stroke="#FFB800" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M9.65728 43.7384L7.3746 41.4822L5.20668 39.1978C3.92024 37.9114 4.66242 36.625 5.29772 35.9864L8.26186 33.0186L15.975 40.765L12.9391 43.7472C11.8774 44.6138 11.1494 44.8792 9.72142 43.7474M33.0848 8.16047L36.1092 5.25417C36.76 4.63131 37.8888 3.93963 39.3218 5.22515L41.564 7.43675L43.7756 9.76257C44.8798 11.2121 44.608 11.9991 43.7212 13.0439L40.766 15.9134L33.0848 8.16047ZM33.0794 8.17897C32.2982 7.24859 30.777 5.57775 28.5558 7.92537C28.198 8.30347 27.8224 8.67425 27.5014 9.08403C26.3104 10.8596 27.7204 12.1879 28.5366 12.921L36.2882 20.6724C37.0428 21.602 38.4668 22.614 39.9504 21.3934C40.3524 21.0628 40.715 20.6792 41.0848 20.3129C43.3766 18.0427 41.6426 16.5848 40.6948 15.8249L33.0794 8.17897ZM12.9291 28.3466C12.1479 27.4162 10.6266 25.7454 8.4054 28.093C8.04766 28.4712 7.67204 28.842 7.35106 29.2518C6.16008 31.0272 7.57014 32.3556 8.3863 33.0888L16.1379 40.8402C16.8924 41.7698 18.3164 42.7816 19.8001 41.5612C20.2021 41.2304 20.5646 40.8468 20.9344 40.4806C23.2262 38.2104 21.4922 36.7524 20.5444 35.9926L12.9291 28.3466Z"
+                                      stroke="#07A169" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                           </svg>
+                        </span>
+                            <div class="bd-category-content">
+                                <h6 class="bd-category-title">Health & Fitness</h6>
+                                <span class="bd-category-total">10 course</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                    <a href="courses.html" class="bd-category-wrapper style-one wow bdFadeInUp" data-wow-delay=".4s">
+                        <div class="bd-category-item">
+                                <span class="bd-category-icon"><svg width="49" height="49" viewBox="0 0 49 49"
+                                                                    fill="none"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                      d="M14.5 19.5C14.5 22.2614 12.2614 24.5 9.5 24.5C6.73858 24.5 4.5 22.2614 4.5 19.5C4.5 16.7386 6.73858 14.5 9.5 14.5C12.2614 14.5 14.5 16.7386 14.5 19.5ZM14.5 19.5V4.5C15.1667 5.5 15.7 9.7 20.5 10.5"
+                                      stroke="#FFB800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path
+                                      d="M21.5 44.5C24.2614 44.5 26.5 42.2614 26.5 39.5C26.5 36.7386 24.2614 34.5 21.5 34.5C18.7386 34.5 16.5 36.7386 16.5 39.5C16.5 42.2614 18.7386 44.5 21.5 44.5Z"
+                                      stroke="#07A169" stroke-width="3"/>
+                              <path
+                                      d="M40.5 40.5C42.7091 40.5 44.5 38.7091 44.5 36.5C44.5 34.2909 42.7091 32.5 40.5 32.5C38.2909 32.5 36.5 34.2909 36.5 36.5C36.5 38.7091 38.2909 40.5 40.5 40.5Z"
+                                      stroke="#07A169" stroke-width="3"/>
+                              <path
+                                      d="M26.5 39.5007V22.5007C26.5 20.6807 26.5 19.7707 26.9932 19.2056C27.4864 18.6405 28.4876 18.5039 30.4898 18.2308C36.517 17.4084 40.9026 14.8966 43.2392 13.3594C43.7996 12.9909 44.0796 12.8066 44.2898 12.9199C44.5 13.0332 44.5 13.3643 44.5 14.0263V36.3525"
+                                      stroke="#07A169" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M26.5 26.5C36.1 26.5 42.5 21.8334 44.5 20.5" stroke="#07A169" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round"/>
+                           </svg>
+                        </span>
+                            <div class="bd-category-content">
+                                <h6 class="bd-category-title">Dance & Music</h6>
+                                <span class="bd-category-total">25 course</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- category area end -->
+
+    <!-- about area start -->
+    <section class="bd-about-area section-space theme-bg p-relative bd-noise-bg">
+        <div class="container">
+            <div class="bd-about-shape-wrap">
+                <div class="shape-1"><img src="{% static 'images/shape/about-solid-circle.webp' %}" alt="shape"></div>
+                <div class="shape-2"><img src="{% static 'images/shape/about-book-shape.webp' %}" alt="shape"></div>
+                <div class="shape-3"><img src="{% static 'images/shape/about-wave-shape.webp' %}" alt="shape"></div>
+                <div class="shape-4"><img src="{% static 'images/shape/about-circle.webp' %}" alt="shape"></div>
+            </div>
+            <div class="row g-5">
+                <div class="col-xl-6 col-lg-6 col-md-12">
+                    <div class="bd-about-wrapper style-one">
+                        <div class="bd-about-thumb-inner">
+                            <div class="bd-about-thumb-wrapper">
+                                <div class="bd-about-thumb">
+                                    <img src="{% static 'images/about/about-thumb-01.webp' %}" alt="image">
+                                </div>
+                                <div class="bd-about-thumb-small">
+                                    <img src="{% static 'images/about/about-thumb-small-01.webp' %}" alt="image">
+                                </div>
+                            </div>
+                            <div class="bd-about-thumb-shape">
+                                <img src="{% static 'images/shape/dot-shape-01.webp' %}" alt="image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12">
+                    <div class="bd-about-wrapper style-one">
+                        <div class="bd-about-content-wrapper">
+                            <div class="bd-section-title-wrapper">
+                                <span class="bd-section-subtitle text-secondary">Biz haqimizda</span>
+                                <h2 class="bd-section-title white-text mb-20"><span
+                                        class="down-mark-line">Ko‘nikmalaringizni</span> rivojlantirishning yangi va
+                                    o‘ziga xos usuli</h2>
+                                <p class="bd-section-paragraph has-border-sec">Ta'lim — bu inson ega bo‘lishi mumkin
+                                    bo‘lgan eng muhim va qimmatli boyliklardan biridir. U insonning shakllanishida hal
+                                    qiluvchi rol o‘ynaydi.</p>
+                            </div>
+                            <div class="bd-about-feature-list">
+                                <div class="bd-about-feature-item">
+                                    <div class="bd-about-feature-icon">
+                                        <span><i class="icon-online-class"></i></span>
+                                    </div>
+                                    <div class="bd-about-feature-content">
+                                        <h6 class="bd-about-feature-title">Moslashuvchan darslar</h6>
+                                        <p class="bd-about-feature-desc">**Moslashuvchan darslar** funksiyasi
+                                            o‘quvchilarga o‘z o‘quv jadvalini erkin tarzda shakllantirish imkonini
+                                            beradi.</p>
+                                    </div>
+                                </div>
+                                <div class="bd-about-feature-item">
+                                    <div class="bd-about-feature-icon">
+                                        <span><i class="icon-expert-trainers"></i></span>
+                                    </div>
+                                    <div class="bd-about-feature-content">
+                                        <h6 class="bd-about-feature-title">Tajribali trenerlar</h6>
+                                        <p class="bd-about-feature-desc">Barcha trenerlar tegishli sertifikatlarga va
+                                            oliy darajadagi diplomlarga ega bo‘lib, sizni malakali mutaxassislardan
+                                            ta’lim olayotganingizni kafolatlaydi.</p>
+                                    </div>
+                                </div>
+                                <div class="bd-about-feature-item">
+                                    <div class="bd-about-feature-icon">
+                                        <span><i class="icon-career-growth"></i></span>
+                                    </div>
+                                    <div class="bd-about-feature-content">
+                                        <h6 class="bd-about-feature-title">Karyerangizni rivojlantiring</h6>
+                                        <p class="bd-about-feature-desc">Ish suhbati uchun tayyorgarlik ko‘ring: mashq
+                                            suhbatlari, fikr-mulohazalar va o‘zingizni ishonch bilan namoyon etish
+                                            bo‘yicha foydali maslahatlar bilan.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- about area end -->
+
+    <!-- course area start -->
+    <section class="bd-course-area section-space">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-8">
+                    <div class="bd-section-title-wrapper section-title-space text-center">
+                        <span class="bd-section-subtitle">Ommabop kurslar</span>
+                        <h2 class="bd-section-title">O‘zingizga mos <span class="down-mark-line">kursni</span> toping
+                        </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row gy-30">
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="bd-course-wrapper style-seven">
+                        <a href="courses-details.html" class="bd-course-thumb-wrapper bd-course-thumb-style p-relative">
+                            <div class="bd-course-badge">
+                                <span class="bd-badge badge-warning">20% Off</span>
+                            </div>
+                            <div class="bd-course-thumb-bg bg-1"><img
+                                    src="{% static 'images/course/course-bg-1.webp' %}"
+                                    alt="images"></div>
+                            <div class="bd-course-thumb-instructor center"><img
+                                    src="{% static 'images/course/course-instructor-1.webp' %}" alt="instructor"></div>
+                            <div class="small-text bg-text-color">Getting Started</div>
+                            <div class="bd-course-overly-title fs-200 text-white">UI/UX</div>
+                        </a>
+                        <div class="bd-course-content">
+                            <div class="bd-course-content-bottom d-flex align-items-center gap-30 mb-10">
+                                <div class="bd-course-lesson has-separator">
+                                    <span><i class="fa-light fa-clock"></i> 45 Lessons</span>
+                                </div>
+                                <div class="bd-course-lesson">
+                                    <span><i class="fa-sharp fa-solid fa-list"></i> 520 Students</span>
+                                </div>
+                            </div>
+                            <h5 class="bd-course-title underline mb-10"><a href="courses-details.html">Master Data
+                                Science
+                                from Scratch</a></h5>
+                            <p class="bd-course-description mb-10">Empower your career with data science skills that are
+                                in
+                                high demand across industries.</p>
+                            <div class="bd-course-rating d-inline-flex align-items-center gap-10 mb-30">
+                                <div class="bd-course-rating-icon d-flex rating-color">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star-half"></i>
+                                </div>
+                                <div class="bd-course-rating-text">
+                                    <span>( 4.8/5 Ratings )</span>
+                                </div>
+                            </div>
+                            <div class="bd-course-btn">
+                                <a class="bd-btn btn-outline-primary" href="courses-details.html">Enroll Now</a>
+                            </div>
+                        </div>
+                        <div class="bd-course-info">
+                            <div class="bd-course-info-wrapper">
+                                <a class="bd-badge badge-primary mb-15" href="#">Certificate Badge</a>
+                                <h5 class="bd-course-title underline mb-10"><a href="courses-details.html">Advanced Data
+                                    Science Techniques</a></h5>
+                                <div class="bd-course-info-label mb-15">Level : <span>Intermediate</span></div>
+                                <p>Deep dive into machine learning algorithms, data visualization, and statistical
+                                    analysis.
+                                </p>
+                                <div class="bd-course-info-list">
+                                    <ul>
+                                        <li><i class="far fa-check"></i>Python for Data Science</li>
+                                        <li><i class="far fa-check"></i>Machine Learning Algorithms</li>
+                                        <li><i class="far fa-check"></i>Data Visualization</li>
+                                        <li><i class="far fa-check"></i>Statistical Analysis</li>
+                                    </ul>
+                                </div>
+                                <div class="bd-course-price mb-20">
+                                    <span class="current-price has-big">$250.00</span>
+                                    <span class="old-price has-big">$300.00</span>
+                                </div>
+                                <div class="bd-course-action-btn d-flex align-items-center gap-15">
+                                    <a href="courses-details.html" class="bd-btn btn-outline-border-primary">View
+                                        Details</a>
+                                    <button class="bd-btn-icon btn-warning outline-warning"><i
+                                            class="icon-heart"></i></button>
+                                    <a href="courses-details.html" class="bd-btn-icon btn-info outline-info"><i
+                                            class="fa-light fa-share"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bd-course-btn d-flex-center mt-50">
+                <a class="bd-btn btn-outline-border-primary" href="courses-grid.html">Barcha kurslar</a>
+            </div>
+        </div>
+    </section>
+    <!-- course area end -->
+
+
+    <!-- testimonial area start -->
+    <section class="bd-testimonial-area p-relative theme-bg">
+        <div class="bd-testimonial-video" data-background="{% static 'images/bg/testimonial-bg-online-2.webp' %}">
+            <div class="bd-testimonial-video-btn animation-two">
+                <a href="https://www.youtube.com/watch?v=INY3ETimTjg" class="bd-play-btn popup-video"><i
+                        class="fa-regular fa-play"></i></a>
+            </div>
+        </div>
+        <div class="bd-testimonial-bg-two d-none d-lg-block bd-noise-bg"></div>
+        <div class="container">
+            <div class="row justify-content-end align-items-center">
+                <div class="col-xxl-7 col-xl-6 col-lg-6">
+                    <div class="bd-testimonial-wrap section-space">
+                        <div class="bd-testimonial-shape-quote">
+                            <img src="{% static 'images/shape/testimonial-quote-icon.webp' %}" alt="shape">
+                        </div>
+                        <div class="bd-section-title-wrapper section-title-space">
+                            <span class="bd-section-subtitle text-secondary">Izohlar va sharhlar</span>
+                            <h2 class="bd-section-title white-text mb-20">Bizning <span
+                                    class="down-mark-line">O'quvchilar</span> nima deydi</h2>
+                        </div>
+                        <div class="swiper testimonialActiveFour">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="bd-testimonial-wrapper style-six">
+                                        <div class="bd-testimonial-item">
+                                            <div class="bd-testimonial-rating mb-30">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <div class="bd-testimonial-content mb-55">
+                                                <p>biznesmentor.uz’dagi kurslar mening karyeramni butunlay o‘zgartirdi.
+                                                    Amaliy
+                                                    loyihalar va tajribali ustozlar tufayli o‘qish jarayoni oson va
+                                                    zavqli bo‘ldi. Barchaga tavsiya qilaman!
+                                                </p>
+                                            </div>
+                                            <div class="bd-testimonial-meta d-flex-between">
+                                                <div class="author">
+                                                    <div class="thumb">
+                                                        <img src="{% static 'images/avatar/avatar.webp' %}"
+                                                             alt="images">
+                                                    </div>
+                                                    <div class="details">
+                                                        <h6 class="name">Sarah Johnson</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="bd-testimonial-quote">
+                                                    <i class="fa-regular fa-quote-right"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="bd-testimonial-wrapper style-six">
+                                        <div class="bd-testimonial-item">
+                                            <div class="bd-testimonial-rating mb-30">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <div class="bd-testimonial-content mb-55">
+                                                <p>biznesmentor.uz — bu haqiqiy o‘zgarish vositasi! Moslashuvchan jadval
+                                                    va
+                                                    yuqori sifatli kontent menga band kun tartibimda ham ko‘nikmalarimni
+                                                    oshirishga yordam berdi. Rahmat, iStudy!</p>
+                                            </div>
+                                            <div class="bd-testimonial-meta d-flex-between">
+                                                <div class="author">
+                                                    <div class="thumb">
+                                                        <img src="{% static 'images/avatar/avatar2.webp' %}"
+                                                             alt="images">
+                                                    </div>
+                                                    <div class="details">
+                                                        <h6 class="name">James Parker</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="bd-testimonial-quote">
+                                                    <i class="fa-regular fa-quote-right"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="bd-testimonial-wrapper style-six">
+                                        <div class="bd-testimonial-item">
+                                            <div class="bd-testimonial-rating mb-30">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <div class="bd-testimonial-content mb-55">
+                                                <p>Bu yilgi eng yaxshi qarorim — biznesmentor.uz’ga qo‘shilish bo‘ldi.
+                                                    Kurslarning xilma-xilligi va shaxsiylashtirilgan o‘quv yo‘nalishlari
+                                                    menga professional maqsadlarimga osonlik bilan erishishda yordam
+                                                    berdi.</p>
+                                            </div>
+                                            <div class="bd-testimonial-meta d-flex-between">
+                                                <div class="author">
+                                                    <div class="thumb">
+                                                        <img src="{% static 'images/avatar/avatar3.webp' %}"
+                                                             alt="images">
+                                                    </div>
+                                                    <div class="details">
+                                                        <h6 class="name">Emily Davis</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="bd-testimonial-quote">
+                                                    <i class="fa-regular fa-quote-right"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- slider dots pagination -->
+                        <div class="bd-testimonial-pagination bd-dots-pagination justify-content-start"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- testimonial area end -->
+
+    <!-- instructor area start -->
+    <section class="bd-instructor-area section-space-top pb-200 primary-bg">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-6">
+                    <div class="bd-section-title-wrapper section-title-space text-center">
+                        <span class="bd-section-subtitle">Trener</span>
+                        <h2 class="bd-section-title">Bizning Kurs <span class="down-mark-line">Trenerlari</span></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row gy-30">
+                <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="bd-instructor-wrapper style-two">
+                        <div class="bd-instructor-item">
+                            <div class="bd-instructor-thumb-wrap">
+                                <div class="bd-instructor-thumb">
+                                    <a href="instructor-details.html"><img
+                                            src="{% static 'images/instructor/instructor-thumb-01.webp' %}" alt="image"></a>
+                                </div>
+                                <div class="bd-instructor-social theme-social has-white circle text-center">
+                                    <ul class="social-icon-list">
+                                        <li class="bd-icon-1"><a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                        </li>
+                                        <li class="bd-icon-2"><a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                                        </li>
+                                        <li class="bd-icon-3"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                        </li>
+                                        <li class="bd-icon-4"><a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="bd-instructor-info">
+                                <h6 class="name underline"><a href="instructor-details.html">Brendan
+                                    Fraser</a>
+                                </h6>
+                                <span>Graphics Designer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="bd-instructor-wrapper style-two">
+                        <div class="bd-instructor-item">
+                            <div class="bd-instructor-thumb-wrap">
+                                <div class="bd-instructor-thumb">
+                                    <a href="instructor-details.html"><img
+                                            src="{% static 'images/instructor/instructor-thumb-02.webp' %}" alt="image"></a>
+                                </div>
+                                <div class="bd-instructor-social theme-social has-white circle text-center">
+                                    <ul class="social-icon-list">
+                                        <li class="bd-icon-1"><a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                        </li>
+                                        <li class="bd-icon-2"><a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                                        </li>
+                                        <li class="bd-icon-3"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                        </li>
+                                        <li class="bd-icon-4"><a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="bd-instructor-info">
+                                <h6 class="name underline"><a href="instructor-details.html">Michaels Leonel</a>
+                                </h6>
+                                <span>Web Designer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="bd-instructor-wrapper style-two">
+                        <div class="bd-instructor-item">
+                            <div class="bd-instructor-thumb-wrap">
+                                <div class="bd-instructor-thumb">
+                                    <a href="instructor-details.html"><img
+                                            src="{% static 'images/instructor/instructor-thumb-03.webp' %}" alt="image"></a>
+                                </div>
+                                <div class="bd-instructor-social theme-social has-white circle text-center">
+                                    <ul class="social-icon-list">
+                                        <li class="bd-icon-1"><a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                        </li>
+                                        <li class="bd-icon-2"><a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                                        </li>
+                                        <li class="bd-icon-3"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                        </li>
+                                        <li class="bd-icon-4"><a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="bd-instructor-info">
+                                <h6 class="name underline"><a href="instructor-details.html">Jenny Wilson</a>
+                                </h6>
+                                <span>Digital Marketer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="bd-instructor-wrapper style-two">
+                        <div class="bd-instructor-item">
+                            <div class="bd-instructor-thumb-wrap">
+                                <div class="bd-instructor-thumb">
+                                    <a href="instructor-details.html"><img
+                                            src="{% static 'images/instructor/instructor-thumb-04.webp' %}" alt="image"></a>
+                                </div>
+                                <div class="bd-instructor-social theme-social has-white circle text-center">
+                                    <ul class="social-icon-list">
+                                        <li class="bd-icon-1"><a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                        </li>
+                                        <li class="bd-icon-2"><a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                                        </li>
+                                        <li class="bd-icon-3"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                        </li>
+                                        <li class="bd-icon-4"><a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="bd-instructor-info">
+                                <h6 class="name underline"><a href="instructor-details.html">John Wick</a>
+                                </h6>
+                                <span>WordPress Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- instructor area end -->
+
+    <!-- counter area start -->
+    <div class="bd-counter-area bd-counter-over-top p-relative section-space-bottom">
+        <div class="container">
+            <div class="bd-counter-wrapper bd-counter-border">
+                <div class="p-relative fix">
+                    <div class="bd-counter-style-one">
+                        <div class="bd-counter-bg-2 theme-bg bd-noise-bg"></div>
+                        <div class="bd-counter-item">
+                            <div class="bd-counter-content">
+                                <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                   data-purecounter-end="1009"
+                                                                   class="purecounter">0</span>+
+                                </h2>
+                                <p>Courses Available</p>
+                            </div>
+                        </div>
+                        <div class="bd-counter-item">
+                            <div class="bd-counter-content">
+                                <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                   data-purecounter-end="9313"
+                                                                   class="purecounter">0</span>+
+                                </h2>
+                                <p>Active Learners</p>
+                            </div>
+                        </div>
+                        <div class="bd-counter-item">
+                            <div class="bd-counter-content">
+                                <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                   data-purecounter-end="2015"
+                                                                   class="purecounter">0</span>+
+                                </h2>
+                                <p>Expert Instructors</p>
+                            </div>
+                        </div>
+                        <div class="bd-counter-item">
+                            <div class="bd-counter-content">
+                                <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                   data-purecounter-end="1105"
+                                                                   class="purecounter">0</span>+
+                                </h2>
+                                <p>Awards Received</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bd-counter-shape-wrap">
+                        <div class="shape-1"><img src="{% static 'images/shape/counter-shape-1.webp' %}" alt="shape">
+                        </div>
+                        <div class="shape-2"><img src="{% static 'images/shape/counter-shape-2.webp' %}" alt="shape">
+                        </div>
+                        <div class="shape-3"><img src="{% static 'images/shape/counter-shape-6.webp' %}" alt="shape">
+                        </div>
+                        <div class="shape-4"><img src="{% static 'images/shape/counter-shape-4.webp' %}" alt="shape">
+                        </div>
+                        <div class="shape-5"><img src="{% static 'images/shape/counter-shape-5.webp' %}" alt="shape">
+                        </div>
+                        <div class="shape-6"><img src="{% static 'images/shape/counter-shape-3.webp' %}" alt="shape">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- counter area end -->
+
+</main>
+<!-- Body main wrapper end -->
+
+<!-- footer area start -->
+<footer>
+    <div class="bd-footer-area style-two has-footer-space theme-black fix">
+        <div class="container">
+            <div class="row gy-30 justify-content-between">
+                <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                    <div class="bd-footer-widget footer-2-col-1">
+                        <div class="bd-footer-widget-logo">
+                            <a href="index.html">
+                                <img src="{% static 'images/logo/logo-white.svg' %}" alt="image">
+                            </a>
+                        </div>
+                        <div class="bd-footer-widget-content">
+                            <p class="bd-footer-widget-description">
+                                Ta'limga yo'naltirilgan veb-sayt yoki shablon — bu tashrif buyuruvchilarga taklif
+                                etilayotgan dastur yoki xizmat haqida aniq tasavvur beradigan muhim vositadir.
+                            </p>
+                            <div class="bd-footer-social">
+                                <div class="theme-social has-white">
+                                    <ul class="social-icon-list">
+                                        <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                        <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                        <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                        <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-3 col-sm-4">
+                    <div class="bd-footer-widget footer-2-col-2">
+                        <h6 class="bd-footer-widget-title ">Havolalar</h6>
+                        <div class="bd-footer-widget-links">
+                            <ul>
+                                <li class="underline-two"><a href="about-online-course.html">Biz haqimizda</a></li>
+                                <li class="underline-two"><a href="pricing-table.html">Pricing Table</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-3 col-sm-4">
+                    <div class="bd-footer-widget footer-2-col-3">
+                        <h6 class="bd-footer-widget-title ">Darslar</h6>
+                        <div class="bd-footer-widget-links">
+                            <ul>
+                                <li class="underline-two"><a href="courses.html">Kurslar</a></li>
+                                <li class="underline-two"><a href="student-dashboard.html">Talaba paneli</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-4 col-sm-4">
+                    <div class="bd-footer-widget footer-2-col-4">
+                        <h6 class="bd-footer-widget-title ">Support</h6>
+                        <div class="bd-footer-widget-links">
+                            <ul>
+                                <li class="underline-two"><a href="contact.html">Contact Now</a></li>
+                                <li class="underline-two"><a href="faq.html">FAQ</a></li>
+                                <li class="underline-two"><a href="purchase-guide.html">Purchase Guide</a></li>
+                                <li class="underline-two"><a href="terms-conditions.html">Terms Conditions</a></li>
+                                <li class="underline-two"><a href="privacy-policy.html">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- footer area end -->
+
+<!-- back to top -->
+<div class="backtotop-wrap cursor-pointer">
+    <svg class="backtotop-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+    </svg>
+</div>
+<!-- Backtotop end -->
+
+<!-- JS here -->
+<script src="{% static 'js/vendor/jquery-3.7.1.min.js' %}"></script>
+<script src="{% static 'js/plugins/waypoints.min.js' %}"></script>
+<script src="{% static 'js/vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/plugins/swiper.min.js' %}"></script>
+<script src="{% static 'js/plugins/wow.js' %}"></script>
+<script src="{% static 'js/vendor/magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/vendor/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'js/vendor/imagesloaded.pkgd.min.js' %}"></script>
+<script src="{% static 'js/plugins/nice-select.min.js' %}"></script>
+<script src="{% static 'js/vendor/ajax-form.js' %}"></script>
+<script src="{% static 'js/plugins/easypie.js' %}"></script>
+<script src="{% static 'js/vendor/purecounter.js' %}"></script>
+<script src="{% static 'js/plugins/nouislider.min.js' %}"></script>
+<script src="{% static 'js/plugins/apexcharts.min.js' %}"></script>
+<script src="{% static 'js/plugins/typed.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

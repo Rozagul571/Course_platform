@@ -1,0 +1,13 @@
+dj-static
+static-ranges
+moviepy
+pytest
+Django
+django-ckeditor-5==0.2.10
+pillow
+cloudinary
+python-decouple
+django-htmx
+django-tailwind[reload]
+django-environ==0.12.0
+psycopg2-binary==2.9.10

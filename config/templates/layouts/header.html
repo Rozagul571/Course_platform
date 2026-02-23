@@ -1,0 +1,38 @@
+<header class="bd-header-area">
+    <div class="bd-header-inner">
+        <div class="bd-header-left">
+            <div class="bd-header-logo">
+                <a href="{% url 'home' %}"><img src="{% static 'images/logo/logo.svg' %}" alt="logo"></a>
+            </div>
+            <div class="bd-header-menu">
+                <nav class="main-menu">
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="#">Online Courses</a></li>
+                        <li><a href="#">Category</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="bd-header-right">
+            {% if user.is_authenticated %}
+                <div class="bd-header-user">
+                    <span>Welcome, {{ user.first_name }}</span>
+                    <div class="dropdown">
+                        <button class="dropbtn">Dashboard</button>
+                        <div class="dropdown-content">
+                            <a href="{% url 'students:student_profile' %}">My Profile</a>
+                            <a href="#">Analytics</a>
+                            <a href="#">Enrolled Courses</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="bd-header-sign-btn">
+                    <a class="bd-btn btn-outline-primary" href="{% url 'login' %}">Login</a>
+                    <a class="bd-btn btn-outline-border-primary" href="{% url 'signup' %}">Register</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</header>

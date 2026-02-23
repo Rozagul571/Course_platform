@@ -1,0 +1,28 @@
+<div class="bd-dashboard-menu">
+    <h6 class="bd-dashboard-menu-title mt-0">{{ user.first_name }} {{ user.last_name }}</h6>
+    <ul>
+        <li>
+            <a href="{% url 'student_dashboard' %}"><span><i class="fa-light fa-gauge-high"></i></span>Dashboard</a>
+        </li>
+        <li>
+            <a href="{% url 'student_profile' %}"><span><i class="fa-light fa-id-badge"></i></span>My Profile</a>
+        </li>
+
+        <li>
+            <a href="{% url 'student_enrolled_courses' %}"><span><i class="fa-light fa-book-reader"></i></span>Enrolled
+                Courses</a>
+        </li>
+        <li>
+            <a href="student-certificate.html"><span><i class="fa-light fa-award"></i></span>My Achievement</a>
+        </li>
+    </ul>
+    <h6 class="bd-dashboard-menu-title">Account</h6>
+    <ul>
+        <li>
+            <a href="student-settings.html"><span><i class="fa-light fa-sliders"></i></span>Settings</a>
+        </li>
+        <li>
+            <a href="{% url 'logout' %}"><span><i class="fa-light fa-sign-out-alt"></i></span>Logout</a>
+        </li>
+    </ul>
+</div>

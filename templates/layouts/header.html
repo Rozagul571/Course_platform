@@ -1,0 +1,74 @@
+<header>
+    <div class="bd-header-transparent-two">
+        <div class="bd-header-top style-three">
+            <div class="bd-header-top-left">
+                <ul>
+                    <li><a href="tel:+8884467880"><span><i class="fa-solid fa-phone-volume"></i></span>(888)
+                        446-7880</a></li>
+                    <li><a href="mailto:example@istudy.com"><span><i class="fa-sharp fa-light fa-envelope"></i></span>example@istudy.com</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bd-header-top-right text-md-end">
+                <a href="#"><span><i class="fa-sharp fa-regular fa-location-dot"></i></span>Brooklyn, NY 12207, New York</a>
+            </div>
+        </div>
+        <div class="bd-header-area header-st <title>{% block title %}Biznes Mentor{% endblock %}</title>yle-one"
+             id="header-sticky">
+            <div class="bd-header-inner">
+                <div class="bd-header-menu">
+                    <nav class="main-menu bd-mobile-menu-active d-none d-xl-block">
+                        <ul class="d-flex align-items-center">
+                            <li class="has-mega-menu">
+                                <a href="{% url 'home' %}">Bosh sahifa</a>
+                            </li>
+                            <li class="menu-item-has-children">
+                                <a href="javascript:void(0)">Kurslar</a>
+                                <ul class="submenu">
+                                    <!--                                    {% for course in courses %}-->
+                                    <!--                                    {% if course %}-->
+                                    <li><a href="{% url 'course_detail' course.slug %}">{{ course.title }}</a></li>
+                                    <!--                                    {% else %}-->
+                                    <!--                                    <li><a href="#">Hech qanday kurs topilmadi</a></li>-->
+                                    <!--                                    {% endif %}-->
+                                    <!--                                    {% endfor %}-->
+
+
+                                </ul>
+                            </li>
+                            <li class="menu-item-has-children">
+                                <a href="javascript:void(0)">Biz haqimizda</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="bd-header-right">
+                    <div class="bd-header-sign-btn">
+                        {% if user.is_authenticated %}
+                        {% if user.is_authenticated and user.role == 'student' %}
+                        <a class="bd-btn btn-outline-primary h-40px" href="{% url 'student_profile' %}">Profile</a>
+
+                        {% endif %}
+
+                        <a class="bd-btn btn-outline-primary h-40px" href="{% url 'logout' %}">Chiqish</a>
+                        {% else %}
+                        <a class="bd-btn btn-outline-primary h-40px" href="{% url 'login' %}">Kirish</a>
+                        <a class="bd-btn btn-outline-border-primary h-40px" href="{% url 'signup' %}">Ro'yxatdan
+                            o'tish</a>
+                        {% endif %}
+                    </div>
+                    <div class="bd-header-hamburger">
+                        <div class="sidebar-toggle">
+                            <a class="bar-icon" href="javascript:void(0)">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+

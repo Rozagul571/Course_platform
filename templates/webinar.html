@@ -1,0 +1,607 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onlineda Daromad Darsi</title>
+    <meta name="facebook-domain-verification" content="cjydymucapkz2nmpbocqjsaxvw6xlo"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{#    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">#}
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1312099983796514');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+                   src="https://www.facebook.com/tr?id=1312099983796514&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        :root {
+            --beige-bg: #F8F5F0;
+            --dark-brown: #5C4B4B;
+            --dark-brown-hover: #4A3C3C;
+            --accent-red: #FF0000;
+            --input-light-bg: #F0F4F8;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--beige-bg);
+            color: #333333;
+            overflow-x: hidden;
+        }
+
+        .header-bar {
+            height: 80px;
+            background-color: var(--beige-bg);
+            width: 100%;
+        }
+
+        .main-content {
+            position: relative;
+            display: flex;
+            flex-direction: column; /* Default to column for mobile */
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            min-height: calc(100vh - 80px);
+        }
+
+        @media (min-width: 1024px) {
+            .main-content {
+                flex-direction: row; /* Row for desktop */
+                padding: 0 32px;
+            }
+        }
+
+        .cards-container {
+            position: absolute;
+            top: 0;
+            left: 50%; /* Center on mobile */
+            transform: translateX(-50%); /* Center on mobile */
+            display: flex;
+            gap: 16px;
+            z-index: 10;
+            margin-top: 0;
+            width: 100%; /* Ensure it takes full width to center */
+            justify-content: center; /* Center cards within their container */
+        }
+
+        @media (min-width: 1024px) {
+            .cards-container {
+            {#top: -75px; /* Adjusted for desktop to be above the main content */#} left: 20%; /* Original desktop position */
+                transform: translateX(0); /* Reset transform for desktop */
+                justify-content: flex-start; /* Align to start for desktop */
+                width: auto; /* Reset width for desktop */
+            }
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 40px;
+            padding: 4px;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            min-width: 150px;
+            max-height: 80px;
+        }
+
+        @media (min-width: 1024px) {
+            .card {
+                min-width: 200px;
+            }
+        }
+
+        .card p:first-child {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .card p:last-child {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .content-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 16px;
+            margin-top: 96px; /* Space for cards on mobile */
+            max-width: 768px;
+        }
+
+        @media (min-width: 1024px) {
+            .content-left {
+                align-items: flex-start;
+                text-align: left;
+                padding: 32px;
+            }
+        }
+
+        .intro-text {
+            font-size: 1.125rem;
+            color: #333333;
+            margin-bottom: 16px;
+        }
+
+        .intro-text .highlight {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        .main-heading {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #333333;
+            line-height: 1.25;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .main-heading {
+                font-size: 2.25rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .main-heading {
+                font-size: 3rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .main-heading {
+                font-size: 3.75rem;
+            }
+        }
+
+        .main-heading .highlight {
+            color: var(--accent-red);
+        }
+
+        .list-heading {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #333333;
+            margin-bottom: 16px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 1.125rem;
+            color: #333333;
+            margin-bottom: 32px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feature-list li svg {
+            color: #333333;
+            margin-right: 12px;
+            margin-top: 4px;
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+        }
+
+        .cta-button {
+            background-color: var(--dark-brown);
+            color: white;
+            font-weight: bold;
+            padding: 16px 48px;
+            border-radius: 9999px;
+            font-size: 1.25rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--dark-brown-hover);
+        }
+
+        /* Desktop Image Section */
+        .image-right-desktop {
+            flex: 1;
+            display: none; /* Hidden by default on mobile */
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            margin-top: 32px;
+            width: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .image-right-desktop {
+                display: flex; /* Show on desktop */
+                padding: 0;
+                margin-top: 0;
+            }
+        }
+
+        /* Mobile Image Section */
+        .image-right-mobile {
+            display: none; /* Hidden by default on desktop */
+            flex-direction: column; /* Stack image and button vertically */
+            justify-content: center; /* Center image horizontally */
+            align-items: center;
+            padding: 16px;
+            margin: 24px auto; /* Vertical margin and auto horizontal margin for centering */
+            width: 100%;
+        }
+
+        @media (max-width: 1023px) {
+            .image-right-mobile {
+                display: flex; /* Show on mobile */
+            }
+
+            .image-right-mobile .image-container {
+                width: 100%;
+                max-width: 350px; /* Smaller size for mobile */
+                aspect-ratio: 1 / 1; /* Maintain aspect ratio */
+            }
+
+            .image-right-mobile img {
+                width: 100%;
+                height: 500px; /* Adjust height automatically */
+                object-fit: contain;
+            }
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 448px; /* Default max-width for image container */
+            aspect-ratio: 1 / 1;
+        }
+
+        @media (min-width: 1024px) {
+            .image-container {
+                max-width: none;
+                width: 600px;
+                height: 730px; /* Adjusted height for the image */
+                aspect-ratio: auto;
+            }
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%; /* Default height for image */
+            object-fit: contain;
+        {#display: block;#}
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 425px;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #333333;
+            margin-bottom: 16px;
+        }
+
+        .modal-close-button {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-close-button:hover {
+            opacity: 1;
+        }
+
+        .modal-close-button svg {
+            width: 24px;
+            height: 24px;
+            color: #6b7280;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: calc(100% - 32px); /* Account for padding */
+            padding: 12px 16px;
+            height: 48px;
+            background-color: var(--input-light-bg);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #333333;
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .modal-submit-button {
+            background-color: var(--dark-brown);
+            color: white;
+            font-weight: bold;
+            padding: 12px 32px;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            max-width: 250px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .modal-submit-button:hover {
+            background-color: var(--dark-brown-hover);
+        }
+
+        /* Hide the main CTA button on mobile */
+        @media (max-width: 1023px) {
+            #openModalBtn {
+                display: none;
+            }
+        }
+
+        /* Style and hide the new mobile image CTA button on desktop */
+        #openModalBtnMobileImage {
+            display: none; /* Hidden by default (desktop) */
+            margin-top: 24px; /* Space below the image */
+            width: fit-content; /* Adjust width to content */
+            max-width: 90%; /* Prevent it from being too wide on small screens */
+            margin-left: auto; /* Center the button */
+            margin-right: auto; /* Center the button */
+        }
+
+        /* Show the new mobile image CTA button on mobile */
+        @media (max-width: 1023px) {
+            #openModalBtnMobileImage {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<main class="main-content">
+    <div class="content-left">
+
+        <div class="cards-container">
+            <div class="card">
+                <p>19-20-Avgust</p>
+                <p>20:00</p>
+            </div>
+            <div class="card">
+                <p>Narxi:</p>
+                <p>BEPUL</p>
+            </div>
+        </div>
+
+        <p class="intro-text">
+            Akbarjon Anvarovich 2 kunlik <span class="highlight">BEPUL</span> dars
+        </p>
+        <h1 class="main-heading">
+            Online orqali <span class="highlight">$1000+</span> daromadga erishishning 3 muhim qadamini o‘rganing!
+        </h1>
+
+        <div class="image-right-mobile">
+            <div class="image-container">
+                <img src="{% static 'images/person_m.webp' %}"
+                     alt="A man with a beard wearing a suit jacket and white shirt">
+            </div>
+            {# New button for mobile, below the image #}
+            <button id="openModalBtnMobileImage" class="cta-button">
+                DARSDA QATNASHISH
+            </button>
+        </div>
+
+        <p class="list-heading">BEPUL darsda:</p>
+        <ul class="feature-list">
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-check-circle-2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span>Bepul darsda kichik summa bilan online mahsulot sotib, daromad qilish sirlarini o‘rganasiz.</span>
+            </li>
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-check-circle-2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span>Katta hajmga chiqib, O‘zbekistonning barcha platformalarida savdo qilish imkoniyatiga ega bo‘lasiz.</span>
+            </li>
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-check-circle-2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span>Instagram, Uzum Market va Yandex Market orqali ko‘plab mahsulotlarni muvaffaqiyatli sotish bo‘yicha tajribaga ega bo‘lasiz.</span>
+            </li>
+        </ul>
+        <button id="openModalBtn" class="cta-button">
+            DARSDA QATNASHISH
+        </button>
+    </div>
+
+    <div class="image-right-desktop">
+        <div class="image-container">
+            <img src="{% static 'images/person.webp' %}"
+                 alt="A man with a beard wearing a suit jacket and white shirt">
+        </div>
+    </div>
+</main>
+
+<div id="registrationModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">BEPUL ONLAYN DARSGA RO'YXATDAN O'TING</h2>
+            <button id="closeModalBtn" class="modal-close-button" aria-label="Close modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-x">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <form action="{% url 'webinar' %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">Ismingizni kiriting</label>
+                <input type="text" id="name" placeholder="Ismingiz" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Telefon raqamingiz</label>
+                <input type="tel" id="phone" name="phone" placeholder="+998" required>
+            </div>
+            <button type="submit" class="cta-button">
+                KANALGA QO'SHILISH
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const openModalBtn = document.getElementById('openModalBtn');
+    const openModalBtnMobileImage = document.getElementById('openModalBtnMobileImage'); // New button
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const registrationModal = document.getElementById('registrationModal');
+
+    const openModal = () => {
+        registrationModal.classList.add('open');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+    };
+
+    // Event listener for the desktop button
+    if (openModalBtn) {
+        openModalBtn.addEventListener('click', openModal);
+    }
+
+    // Event listener for the mobile image button
+    if (openModalBtnMobileImage) {
+        openModalBtnMobileImage.addEventListener('click', openModal);
+    }
+
+    closeModalBtn.addEventListener('click', () => {
+        registrationModal.classList.remove('open');
+        document.body.style.overflow = ''; // Restore scrolling
+    });
+
+    // Close modal when clicking outside the content
+    registrationModal.addEventListener('click', (event) => {
+        if (event.target === registrationModal) {
+            registrationModal.classList.remove('open');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+    });
+
+    // Prevent scrolling when modal is open (for escape key)
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && registrationModal.classList.contains('open')) {
+            registrationModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    });
+</script>
+</body>
+</html>

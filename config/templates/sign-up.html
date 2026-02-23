@@ -1,0 +1,170 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Sign Up</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'images/logo/favicon.svg' %}">
+    <!-- CSS here -->
+    <link rel="stylesheet" href="{% static 'css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/swiper.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/fontawesome-pro.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/nouislider.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/spacing.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+
+<body>
+<!-- preloader start -->
+<div id="loading">
+    <div id="loading-center">
+        <div id="loading-center-absolute">
+            <div class="bd-preloader-content">
+                <div class="bd-preloader-logo">
+                    <div class="bd-preloader-circle">
+                        <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle stroke="#F5F5F5" cx="190" cy="190" r="180" stroke-width="6"
+                                    stroke-linecap="round"></circle>
+                            <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6"
+                                    stroke-linecap="round"></circle>
+                        </svg>
+                    </div>
+                    <img src="{% static 'images/logo/preloader-icon.png' %}" alt=""
+                         style="position: relative; z-index: 1;">
+                </div>
+                <p class="bd-preloader-subtitle">Loading...</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- preloader end -->
+
+<!-- Body main wrapper start -->
+<main>
+    <!-- sign form area start -->
+    <section class="bd-authentication-cover-main">
+        <div class="row h-100vh mx-0">
+            <div class="col-xxl-6 col-xl-5 col-lg-12 d-xl-block d-none px-0">
+                <div class="bd-authentication-cover overflow-hidden"
+                     data-background="{% static 'images/contact/sign-up-bg.webp' %}">
+                    <div class="bd-authentication-cover-content d-flex-center">
+                        <div class="bd-section-title-wrapper">
+                            <h2 class="bd-section-title mb-20">Join Us Today!</h2>
+                            <p class="bd-section-paragraph">Create your account and step into a world filled with
+                                endless possibilities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-6 col-xl-7">
+                <div class="row justify-content-center align-items-center h-100">
+                    <div class="col-xxl-7 col-xl-9 col-lg-10 col-md-10 col-sm-12">
+                        <div class="bd-authentication-form-wrapper">
+                            <div class="bd-authentication-form-logo text-center mb-4">
+                                <a href="{% url 'home' %}"><img src="{% static 'images/logo/logo.svg' %}" alt="logo"
+                                                                style="max-width: 150px; position: relative; z-index: 1;"></a>
+                            </div>
+                            <h3 class="title mb-3 text-center">Sign Up</h3>
+                            <p class="subtitle text-center mb-4">Join us by creating a free account</p>
+
+                            <form action="{% url 'signup' %}" method="post" class="row g-3">
+                                {% csrf_token %}
+                                {% for field in form %}
+                                    {% if field.name not in 'usable_password' %}
+                                        <!-- "Usable Password" ni filtrlaymiz -->
+                                        <div class="col-12">
+                                            <div class="form-input-box mb-3">
+                                                <div class="form-input-title">
+                                                    <label for="{{ field.id_for_label }}">{{ field.label }} <span
+                                                            class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="form-input">
+                                                    {{ field }}
+                                                    {% if field.errors %}
+                                                        {% for error in field.errors %}
+                                                            <span class="text-danger small">{{ error }}</span>
+                                                        {% endfor %}
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                                <div class="col-12">
+                                    <div class="form-check mb-3">
+                                        <input type="checkbox" class="form-check-input" id="rememberMe"
+                                               name="remember_me">
+                                        <label class="form-check-label" for="rememberMe">Remember me</label>
+                                    </div>
+{#                                    <div class="sign-forgot underline">#}
+{#                                        <a href="{% url 'forgot_password' %}" class="sign-link">Forgot Password?</a>#}
+{#                                    </div>#}
+                                </div>
+
+                        <div class="col-12">
+                            <div class="bd-sign-btn">
+                                <button type="submit" class="bd-btn btn-primary w-100 py-2">Create Account
+                                </button>
+                            </div>
+                        </div>
+                        </form>
+                        <div class="bd-divider-wrapper mt-4">
+                            {#                                <div class="bd-divider-line left-line"></div>#}
+                            {#                                <span class="bd-divider-title">OR SignUp With</span>#}
+                            {#                                <div class="bd-divider-line"></div>#}
+                        </div>
+                        <div class="bd-alter-sign mt-3 mb-4">
+                            <!-- <button class="bd-btn btn-outline-primary w-100 mb-2" type="button"><span class="thumb"><img src="{% static 'images/shape/facebook.svg' %}" alt="facebook"></span>Facebook</button> -->
+                            <!-- <button class="bd-btn btn-outline-secondary w-100" type="button"><span class="thumb"><img src="{% static 'images/shape/google.svg' %}" alt="google"></span>Google</button> -->
+                        </div>
+                        <div class="bd-sign-up-label underline-two text-center">
+                            Already have an account? <a href="{% url 'login' %}" class="sign-link">Sign In</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    <!-- sign form area end -->
+</main>
+<!-- Body main wrapper end -->
+
+<!-- back to top -->
+<div class="backtotop-wrap cursor-pointer">
+    <svg class="backtotop-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+    </svg>
+</div>
+<!-- Backtotop end -->
+
+<!-- JS here -->
+<script src="{% static 'js/vendor/jquery-3.7.1.min.js' %}"></script>
+<script src="{% static 'js/plugins/waypoints.min.js' %}"></script>
+<script src="{% static 'js/vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/plugins/swiper.min.js' %}"></script>
+<script src="{% static 'js/plugins/wow.js' %}"></script>
+<script src="{% static 'js/vendor/magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/vendor/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'js/vendor/imagesloaded.pkgd.min.js' %}"></script>
+<script src="{% static 'js/plugins/nice-select.min.js' %}"></script>
+<script src="{% static 'js/vendor/ajax-form.js' %}"></script>
+<script src="{% static 'js/plugins/easypie.js' %}"></script>
+<script src="{% static 'js/vendor/purecounter.js' %}"></script>
+<script src="{% static 'js/plugins/nouislider.min.js' %}"></script>
+<script src="{% static 'js/plugins/apexcharts.min.js' %}"></script>
+<script src="{% static 'js/plugins/typed.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,97 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+    {% include 'student/dashboard-breadcrumb.html' %}
+    <!-- Student Enrolled -->
+    <div class="bd-dashboard-area section-space-bottom">
+        <div class="container">
+            <div class="bd-dashboard-main">
+                <div class="row gy-30">
+                    <div class="col-xl-3 col-lg-3 col-md-4">
+                        {% include 'student/dashboard-menu.html' %}
+                    </div>
+                    <div class="col-xl-9 col-lg-9 col-md-8">
+                        <div class="bd-dashboard-inner">
+                            <div class="bd-dashboard-enrolled-courses">
+                                <div class="bd-dashboard-title-inner">
+                                    <h4 class="bd-dashboard-title">Enrolled Courses</h4>
+                                </div>
+                                <div class="row g-30">
+                                    {% for enrollment in enrollments %}
+                                        <div class="col-xl-6 col-lg-6 col-md-12">
+                                            <div class="bd-course-wrapper style-two">
+                                                <a href="{% url 'courses' enrollment.course.slug %}"
+                                                   class="bd-course-thumb-wrapper">
+                                                    <div class="bd-course-thumb-bg">
+                                                        <img src="{{ enrollment.course.get_display_image }}"
+                                                             alt="{{ enrollment.course.title }}">
+                                                    </div>
+                                                    {% if enrollment.course.category %}
+                                                        <div class="bd-course-text-content">
+                                                            <div class="text fs-30 white-bg text-primary pl-10 pr-10 pt-5 pb-5 radius-10">
+                                                                {{ enrollment.course.category.name }}
+                                                            </div>
+                                                        </div>
+                                                    {% endif %}
+                                                </a>
+                                                <div class="bd-course-content">
+                                                    <h5 class="bd-course-title">
+                                                        <a href="{% url 'courses' enrollment.course.slug %}">{{ enrollment.course.title }}</a>
+                                                    </h5>
+                                                    <div class="bd-course-price">
+                                                        <span class="current-price">${{ enrollment.course.price }}</span>
+                                                    </div>
+                                                    <div class="bd-course-btn">
+                                                        {% if course %}
+                                                            <form method="post" action="{% url 'enroll' course.id %}">
+                                                                {% csrf_token %}
+                                                                <button type="submit" class="bd-text-btn">Enroll Now</button>
+                                                            </form>
+                                                        {% else %}
+                                                            <a class="bd-text-btn" href="{% url 'courses' enrollment.course.slug %}">Continue</a>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                    {% if course and not enrollments|length > 0 %}
+                                        <div class="col-xl-6 col-lg-6 col-md-12">
+                                            <div class="bd-course-wrapper style-two">
+                                                <a href="{% url 'courses' course.slug %}" class="bd-course-thumb-wrapper">
+                                                    <div class="bd-course-thumb-bg">
+                                                        <img src="{{ course.get_display_image }}" alt="{{ course.title }}">
+                                                    </div>
+                                                    {% if course.category %}
+                                                        <div class="bd-course-text-content">
+                                                            <div class="text fs-30 white-bg text-primary pl-10 pr-10 pt-5 pb-5 radius-10">
+                                                                {{ course.category.name }}
+                                                            </div>
+                                                        </div>
+                                                    {% endif %}
+                                                </a>
+                                                <div class="bd-course-content">
+                                                    <h5 class="bd-course-title">
+                                                        <a href="{% url 'courses' course.slug %}">{{ course.title }}</a>
+                                                    </h5>
+                                                    <div class="bd-course-price">
+                                                        <span class="current-price">${{ course.price }}</span>
+                                                    </div>
+                                                    <div class="bd-course-btn">
+                                                        <form method="post" action="{% url 'enroll' course.id %}">
+                                                            {% csrf_token %}
+                                                            <button type="submit" class="bd-text-btn">Enroll Now</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,217 @@
+{% load static%}
+<!doctype html>
+
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Courses Lesson</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'images/logo/favicon.svg' %}">
+    <!-- CSS here -->
+    <link rel="stylesheet" href="{% static 'css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/swiper.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/fontawesome-pro.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/nouislider.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor/spacing.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link href="https://vjs.zencdn.net/8.23.3/video-js.css" rel="stylesheet"/>
+</head>
+<style>
+    /* Active lesson styles */
+    .bd-course-curriculum-content {
+        transition: all 0.3s ease;
+        padding: 12px 15px;
+        border-left: 3px solid transparent;
+        color: #6B6B6B;
+    }
+
+    .bd-course-curriculum-content:hover {
+        background-color: rgba(7, 161, 105, 0.05);
+        color: #2D2D2D;
+    }
+
+    .bd-course-curriculum-content.active {
+        background-color: rgba(7, 161, 105, 0.08);
+        border-left: 3px solid #07A169;
+        color: #07A169;
+        font-weight: 500;
+    }
+
+    .bd-course-curriculum-content.active .icon {
+        color: #07A169;
+    }
+
+    /* Video player customization */
+    {#.video-js {#}
+    {#    width: 100%;#}
+    {#    max-width: 100%;#}
+    {#    border-radius: 8px;#}
+    {#    overflow: hidden;#}
+    {
+    #}#}
+
+    /* Active module header */
+    .accordion-button:not(.collapsed) {
+        background-color: rgba(7, 161, 105, 0.08);
+        color: #07A169;
+        box-shadow: none;
+    }
+
+    .accordion-button:focus {
+        box-shadow: 0 0 0 0.25rem rgba(7, 161, 105, 0.25);
+        border-color: #07A169;
+    }
+</style>
+<body>
+
+<!-- preloader start -->
+<div id="loading">
+    <div id="loading-center">
+        <div id="loading-center-absolute">
+            <div class="bd-preloader-content">
+                <div class="bd-preloader-logo">
+                    <div class="bd-preloader-circle">
+                        <svg width="190" height="190" viewBox="0 0 380 380" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle stroke="#F5F5F5" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                            </circle>
+                            <circle stroke="red" cx="190" cy="190" r="180" stroke-width="6" stroke-linecap="round">
+                            </circle>
+                        </svg>
+                    </div>
+                    <img s{% static '' %}rc=" images/logo/preloader-icon.png" alt="">
+                </div>
+                <p class="bd-preloader-subtitle">Yuklanmoqda...</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- preloader end -->
+
+<!-- Body main wrapper start -->
+<main>
+
+    <!-- course lesson area start -->
+    <section class="bd-lesson-area p-relative">
+        <div class="bd-lesson-wrapper">
+            <div class="bd-lesson-content">
+                <div class="bd-lesson-logo">
+                    <a href="/"><img src="{% static 'images/logo/logo.svg' %}" alt="logo"></a>
+                </div>
+                <h2 class="title">{{ course.title }}</h2>
+                <div class="accordion-common-style accordion-transparent">
+                    <div class="accordion" id="accordionExample">
+                        {% for module in modules %}
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+                                    <button class="accordion-button{% if selected_lesson.module == module %} collapsed{% endif %}"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#collapse{{ forloop.counter }}"
+                                            aria-expanded="{% if selected_lesson.module == module %}true{% else %}false{% endif %}"
+                                            aria-controls="collapse{{ forloop.counter }}">
+                                        <span>{{ forloop.counter }}</span>
+                                        {{ module.title }}
+                                    </button>
+                                </h2>
+                                <div id="collapse{{ forloop.counter }}"
+                                     class="accordion-collapse collapse{% if selected_lesson.module == module %} show{% endif %}"
+                                     aria-labelledby="heading{{ forloop.counter }}"
+                                     data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        {% for lesson in module.lessons.all %}
+                                            <a href="{% url 'lessons' course.slug lesson.slug %}"
+                                               class="bd-course-curriculum-content d-flex-between {% if selected_lesson == lesson %}active {% endif %}">
+                                                <div class="bd-course-curriculum-info d-flex-items gap-10">
+                                                    <div class="icon"><i class="fa-solid fa-video"></i></div>
+                                                    <p class="title">{{ lesson.title }}</p>
+                                                </div>
+                                            </a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="app-offcanvas-overlay"></div>
+            <div class="bd-lesson-player">
+                <div class="bd-lesson-video-wrap">
+                    <div class="bd-lesson-video-title-wrap">
+                        <div class="bd-lesson-video-title-wrap-left">
+                            <a id="sidebarActive" href="javascript:void(0)"><i class="fa-solid fa-arrow-left"></i></a>
+                            <span>{{ selected_lesson.title }}</span>
+                        </div>
+                        <div class="bd-lesson-video-title-wrap-right">
+                            <a href="/"><i class="fas fa-times"></i></a>
+                        </div>
+                    </div>
+                    <!-- add video here system -->
+                    <div class="d-flex-center mt-30 mb-30" style="height: 100%; width: 100%">
+                        <video
+                                id="my-video"
+                                class="video-js"
+                                controls
+                                preload="auto"
+                                poster="{{ selected_lesson.thumbnail.url }}"
+                                data-setup="{}"
+                        >
+                            <source src="{% url 'serve_protected_video' selected_lesson.pk %}" type="video/mp4"/>
+                        </video>
+                    </div>
+
+                </div>
+                <div class="bd-lesson-about">
+                    <div class="tab-style-two">
+                        <ul class="nav nav-pills" id="pills-tabTwo" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="pills-homeTwo-tab" data-bs-toggle="pill"
+                                        data-bs-target="#pills-homeTwo" type="button" role="tab"
+                                        aria-controls="pills-homeTwo" aria-selected="true">Dars haqida
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="pills-tabTwoContent">
+                            <div class="tab-pane fade show active" id="pills-homeTwo" role="tabpanel"
+                                 aria-labelledby="pills-homeTwo-tab" tabindex="0">{{ selected_lesson.description|safe }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- course lesson area end -->
+
+</main>
+
+<!-- JS here -->
+<script src="https://vjs.zencdn.net/8.23.3/video.min.js"></script>
+<script src="{% static 'js/vendor/jquery-3.7.1.min.js' %}"></script>
+<script src="{% static 'js/plugins/waypoints.min.js' %}"></script>
+<script src="{% static 'js/vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/plugins/swiper.min.js' %}"></script>
+<script src="{% static 'js/plugins/wow.js' %}"></script>
+<script src="{% static 'js/vendor/magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/vendor/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'js/vendor/imagesloaded.pkgd.min.js' %}"></script>
+<script src="{% static 'js/plugins/nice-select.min.js' %}"></script>
+<script src="{% static 'js/vendor/ajax-form.js' %}"></script>
+<script src="{% static 'js/plugins/easypie.js' %}"></script>
+<script src="{% static 'js/vendor/purecounter.js' %}"></script>
+<script src="{% static 'js/plugins/nouislider.min.js' %}"></script>
+<script src="{% static 'js/plugins/apexcharts.min.js' %}"></script>
+<script src="{% static 'js/plugins/typed.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

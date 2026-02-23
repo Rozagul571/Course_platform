@@ -1,0 +1,149 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% block content %}
+{% include 'student/dashboard-breadcrumb.html' %}
+<div class="bd-dashboard-area section-space-bottom">
+    <div class="container">
+        <div class="bd-dashboard-main">
+            <div class="row gy-30">
+                <div class="col-xl-3 col-lg-3 col-md-4">
+                    {% include 'student/dashboard-menu.html' %}
+                </div>
+                <div class="col-xl-9 col-lg-9 col-md-8">
+                    <div class="bd-dashboard-inner">
+                        <div class="bd-dashboard-status-box mb-30">
+                            <div class="bd-dashboard-title-inner">
+                                <h4 class="bd-dashboard-title">My Status</h4>
+                            </div>
+                            <div class="container p-0">
+                                <div class="row gy-30 justify-content-center">
+                                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                                        <div class="bd-counter-wrapper bd-counter-style-six">
+                                            <div class="bd-counter-item">
+                                                <div class="bd-counter-content">
+                                                    <span class="bd-counter-icon bg-two"><i
+                                                            class="fa-solid fa-book-open"></i></span>
+                                                    <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                                       data-purecounter-end="{{ total_courses_taken }}"
+                                                                                       class="purecounter"></span></h2>
+                                                    <p>Total Courses Taken</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                                        <div class="bd-counter-wrapper bd-counter-style-six">
+                                            <div class="bd-counter-item">
+                                                <div class="bd-counter-content">
+                                                    <span class="bd-counter-icon bg-two"><i
+                                                            class="fa-solid fa-user-check"></i></span>
+                                                    <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                                       data-purecounter-end="{{ courses_enrolled }}"
+                                                                                       class="purecounter"></span></h2>
+                                                    <p>Courses Enrolled</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                                        <div class="bd-counter-wrapper bd-counter-style-six">
+                                            <div class="bd-counter-item">
+                                                <div class="bd-counter-content">
+                                                    <span class="bd-counter-icon bg-two"><i
+                                                            class="fa-solid fa-book-reader"></i></span>
+                                                    <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                                       data-purecounter-end="{{ active_courses }}"
+                                                                                       class="purecounter"></span></h2>
+                                                    <p>Active Courses</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                                        <div class="bd-counter-wrapper bd-counter-style-six">
+                                            <div class="bd-counter-item">
+                                                <div class="bd-counter-content">
+                                                    <span class="bd-counter-icon bg-two"><i
+                                                            class="fa-solid fa-check-circle"></i></span>
+                                                    <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                                       data-purecounter-end="{{ courses_completed }}"
+                                                                                       class="purecounter"></span>+</h2>
+                                                    <p>Courses Completed</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                                        <div class="bd-counter-wrapper bd-counter-style-six">
+                                            <div class="bd-counter-item">
+                                                <div class="bd-counter-content">
+                                                    <span class="bd-counter-icon bg-two"><i
+                                                            class="fa-solid fa-users"></i></span>
+                                                    <h2 class="bd-counter-title"><span data-purecounter-duration="1"
+                                                                                       data-purecounter-end="{{ total_students }}"
+                                                                                       class="purecounter"></span>+</h2>
+                                                    <p>Total Students in Courses</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                                        <div class="bd-counter-wrapper bd-counter-style-six">
+                                            <div class="bd-counter-item">
+                                                <div class="bd-counter-content">
+                                                    <span class="bd-counter-icon bg-two"><i
+                                                            class="fa-solid fa-wallet"></i></span>
+                                                    <h2 class="bd-counter-title">$<span data-purecounter-duration="1"
+                                                                                        data-purecounter-end="{{ total_fees_paid }}"
+                                                                                        class="purecounter"></span></h2>
+                                                    <p>Total Fees Paid</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bd-dashboard-course-area">
+                            <div class="bd-dashboard-title-inner">
+                                <h4 class="bd-dashboard-title">My Enrolled Courses</h4>
+                            </div>
+                            <div class="bd-dashboard-course-table table-responsive">
+                                <table class="table table-head-bg">
+                                    <thead>
+                                    <tr>
+                                        <th style="min-width: 300px;">Course Name</th>
+                                        <th style="min-width: 194px;">Instructor</th>
+                                        <th>Start Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for course in enrolled_courses %}
+                                    <tr>
+                                        <td>{{ course.title }}</td>
+                                        <td>John Doe</td>
+                                        <td>{{ course.timestamp|date:"d-m-Y" }}</td>
+                                        <td>
+                                            <div class="bd-badge badge-warning">Ongoing</div>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4">No enrolled courses found.</td>
+                                    </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="bd-more-button text-center mt-30">
+                            <a href="courses-list-one.html" class="bd-btn btn-primary">Browse All Course</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

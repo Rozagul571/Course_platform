@@ -1,0 +1,47 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% block content %}
+{% include 'student/dashboard-breadcrumb.html' %}
+<div class="bd-dashboard-area section-space-bottom">
+    <div class="container">
+        <div class="bd-dashboard-main">
+            <div class="row gy-30">
+                <div class="col-xl-3 col-lg-3 col-md-4">
+                    {% include 'student/dashboard-menu.html' %}
+                </div>
+                <div class="col-xl-9 col-lg-9 col-md-8">
+                    <div class="bd-dashboard-inner">
+                        <div class="bd-dashboard-title-inner">
+                            <h4 class="bd-dashboard-title">My Profile</h4>
+                        </div>
+                        <div class="bd-dashboard-profile-info table-responsive">
+                            <table class="table table-bordered table-head-bg">
+                                <thead>
+                                <tr>
+                                    <th style="min-width: 200px;">Field</th>
+                                    <th style="min-width: 736.5px;">Details</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th>First Name</th>
+                                    <td>{{ user.first_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Last Name</th>
+                                    <td>{{ user.last_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Phone Number</th>
+                                    <td>{{ user.phone_number }}</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
